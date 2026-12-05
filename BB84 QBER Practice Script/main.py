@@ -96,28 +96,41 @@ for mu in MeanPhotonNums:
 
 fig,ax=plt.subplots()
 ax.set_title('GLLP SKR Bound vs Mean Photon Number')
-ax.plot(MeanPhotonNums,SKR)
+ax.plot(MeanPhotonNums,SKR,color='purple')
 ax.set_xlabel("Mean Photon Number")
 ax.set_ylabel("SKR /per pulse")
 plt.show()
 ######################################################################################################
 
-# distances = list(range(0, 181, 5))
-# mu=0.5
+distances = np.linspace(0,100,200)  #Distance(s) between Alice and Bob
+mu=0.2
 
-# Gain=[]
-# ErrorGain_Z=[]
-# ErrorGain_X=[]
-# QBER_Z=[]
-# QBER_X=[]
+Gain=[]
+ErrorGain_Z=[]
+ErrorGain_X=[]
+QBER_Z=[]
+QBER_X=[]
+SKR=[]
 
-# for d in distances:
-#      obs=protocol.GetObservables(mu,d)
-#      Gain.append(obs["Q_mu"])
-#      ErrorGain_Z.append(obs["ErrorGain"]["Z"])
-#      ErrorGain_X.append(obs["ErrorGain"]["X"])
-#      QBER_Z.append(obs["QBER"]["Z"])
-#      QBER_X.append(obs["QBER"]["X"])
+for d in distances:
+     obs=protocol.GetObservables(mu,d)
+     single_photon_obs=protocol.Single_Photon_Observables(d,mu)
+     Gain.append(obs["Q_mu"])
+     KeyRate=SKR_Bound.Get_SKR_Bound(obs,q,single_photon_obs)
+     ErrorGain_Z.append(obs["ErrorGain"]["Z"])
+     ErrorGain_X.append(obs["ErrorGain"]["X"])
+     QBER_Z.append(obs["QBER"]["Z"])
+     QBER_X.append(obs["QBER"]["X"])
+     SKR.append(KeyRate)
+#######################################################################################################################################
+
+fig,ax=plt.subplots()
+ax.set_title('GLLP SKR Bound vs Distance')
+ax.plot(distances,SKR,color='purple')
+ax.set_xlabel("Distance /km")
+ax.set_ylabel("SKR /per pulse")
+ax.set_yscale('log')
+plt.show()
 
 # fig,ax = plt.subplots()
 # ax.set_title("Gain vs Distance")
