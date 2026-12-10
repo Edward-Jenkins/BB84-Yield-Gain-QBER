@@ -8,7 +8,7 @@ class BB84:
         self.channel=channel
         self.detector=detector
         self.source=source
-        self.siftingFactor=1/2
+        self.siftingFactor=1
 
     def Single_Photon_Observables(self,L,mu):
         T=self.channel.GetTransmittance(L)
@@ -20,7 +20,7 @@ class BB84:
 
 
 
-        Y1=eta*T + p_dark   #Single photon yield
+        Y1=eta + p_dark   #Single photon yield
         Q1=P1*Y1    #Single Photon Gain
 
         e1_Z=(e_det['Z']*eta*T+(e0*p_dark))/Y1
@@ -40,11 +40,11 @@ class BB84:
         eta=self.detector.GetEta(T)
 
         
-        Q_mu=1-(1-p_dark)**2*np.exp(-mu*eta)  #Total gain for protocol per pulse
+        Q_mu=1-((1-p_dark)**2)*np.exp(-mu*eta)  #Total gain for protocol per pulse
 
         ErrorGain={
-            "Z": Q_mu/2+1/2*(1-p_dark)*(np.exp(-mu*eta*(1-e_det["Z"]))-np.exp(-mu*eta*e_det["Z"])),
-            "X": Q_mu/2+1/2*(1-p_dark)*(np.exp(-mu*eta*(1-e_det["X"]))-np.exp(-mu*eta*e_det["X"]))
+            "Z": (Q_mu/2)+(1/2)*(1-p_dark)*(np.exp(-mu*eta*(1-e_det["Z"]))-np.exp(-mu*eta*e_det["Z"])),
+            "X": (Q_mu/2)+(1/2)*(1-p_dark)*(np.exp(-mu*eta*(1-e_det["X"]))-np.exp(-mu*eta*e_det["X"]))
         }
 
         E_mu={
